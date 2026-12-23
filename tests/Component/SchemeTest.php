@@ -5,178 +5,179 @@ declare(strict_types=1);
 namespace Boson\Component\Uri\Tests\Component;
 
 use Boson\Component\Uri\Component\Scheme;
+use Boson\Component\Uri\Tests\TestCase;
 use Boson\Contracts\Uri\Component\SchemeInterface;
-use Testo\Assert;
-use Testo\Expect;
-use Testo\Test;
+use PHPUnit\Framework\Attributes\Group;
 
-#[Test]
-final class SchemeTest
+#[Group('boson-php/uri')]
+final class SchemeTest extends TestCase
 {
     public function testTryFromWithHttp(): void
     {
         $scheme = Scheme::tryFrom('http');
 
-        Assert::notNull($scheme);
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'http');
-        Assert::same((string) $scheme, 'http');
-        Assert::same($scheme->toString(), 'http');
+        self::assertNotNull($scheme);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('http', $scheme->name);
+        self::assertSame('http', (string) $scheme);
+        self::assertSame('http', $scheme->toString());
     }
 
     public function testTryFromWithHttps(): void
     {
         $scheme = Scheme::tryFrom('https');
 
-        Assert::notNull($scheme);
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'https');
-        Assert::same((string) $scheme, 'https');
-        Assert::same($scheme->toString(), 'https');
+        self::assertNotNull($scheme);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('https', $scheme->name);
+        self::assertSame('https', (string) $scheme);
+        self::assertSame('https', $scheme->toString());
     }
 
     public function testTryFromWithData(): void
     {
         $scheme = Scheme::tryFrom('data');
 
-        Assert::notNull($scheme);
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'data');
-        Assert::same((string) $scheme, 'data');
-        Assert::same($scheme->toString(), 'data');
+        self::assertNotNull($scheme);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('data', $scheme->name);
+        self::assertSame('data', (string) $scheme);
+        self::assertSame('data', $scheme->toString());
     }
 
     public function testTryFromWithFile(): void
     {
         $scheme = Scheme::tryFrom('file');
 
-        Assert::notNull($scheme);
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'file');
-        Assert::same((string) $scheme, 'file');
-        Assert::same($scheme->toString(), 'file');
+        self::assertNotNull($scheme);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('file', $scheme->name);
+        self::assertSame('file', (string) $scheme);
+        self::assertSame('file', $scheme->toString());
     }
 
     public function testTryFromWithFtp(): void
     {
         $scheme = Scheme::tryFrom('ftp');
 
-        Assert::notNull($scheme);
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'ftp');
-        Assert::same((string) $scheme, 'ftp');
-        Assert::same($scheme->toString(), 'ftp');
+        self::assertNotNull($scheme);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('ftp', $scheme->name);
+        self::assertSame('ftp', (string) $scheme);
+        self::assertSame('ftp', $scheme->toString());
     }
 
     public function testTryFromWithGopher(): void
     {
         $scheme = Scheme::tryFrom('gopher');
 
-        Assert::notNull($scheme);
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'gopher');
-        Assert::same((string) $scheme, 'gopher');
-        Assert::same($scheme->toString(), 'gopher');
+        self::assertNotNull($scheme);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('gopher', $scheme->name);
+        self::assertSame('gopher', (string) $scheme);
+        self::assertSame('gopher', $scheme->toString());
     }
 
     public function testTryFromWithWs(): void
     {
         $scheme = Scheme::tryFrom('ws');
 
-        Assert::notNull($scheme);
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'ws');
-        Assert::same((string) $scheme, 'ws');
-        Assert::same($scheme->toString(), 'ws');
+        self::assertNotNull($scheme);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('ws', $scheme->name);
+        self::assertSame('ws', (string) $scheme);
+        self::assertSame('ws', $scheme->toString());
     }
 
     public function testTryFromWithWss(): void
     {
         $scheme = Scheme::tryFrom('wss');
 
-        Assert::notNull($scheme);
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'wss');
-        Assert::same((string) $scheme, 'wss');
-        Assert::same($scheme->toString(), 'wss');
+        self::assertNotNull($scheme);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('wss', $scheme->name);
+        self::assertSame('wss', (string) $scheme);
+        self::assertSame('wss', $scheme->toString());
     }
 
     public function testTryFromWithUpperCase(): void
     {
         $scheme = Scheme::tryFrom('HTTP');
 
-        Assert::notNull($scheme);
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'http');
-        Assert::same((string) $scheme, 'http');
-        Assert::same($scheme->toString(), 'http');
+        self::assertNotNull($scheme);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('http', $scheme->name);
+        self::assertSame('http', (string) $scheme);
+        self::assertSame('http', $scheme->toString());
     }
 
     public function testTryFromWithMixedCase(): void
     {
         $scheme = Scheme::tryFrom('HttpS');
 
-        Assert::notNull($scheme);
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'https');
-        Assert::same((string) $scheme, 'https');
-        Assert::same($scheme->toString(), 'https');
+        self::assertNotNull($scheme);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('https', $scheme->name);
+        self::assertSame('https', (string) $scheme);
+        self::assertSame('https', $scheme->toString());
     }
 
     public function testTryFromWithInvalidScheme(): void
     {
         $scheme = Scheme::tryFrom('invalid');
 
-        Assert::null($scheme);
+        self::assertNull($scheme);
     }
 
     public function testTryFromWithEmptyString(): void
     {
         $scheme = Scheme::tryFrom('');
 
-        Assert::null($scheme);
+        self::assertNull($scheme);
     }
 
     public function testFromWithHttp(): void
     {
         $scheme = Scheme::from('http');
 
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'http');
-        Assert::same((string) $scheme, 'http');
-        Assert::same($scheme->toString(), 'http');
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('http', $scheme->name);
+        self::assertSame('http', (string) $scheme);
+        self::assertSame('http', $scheme->toString());
     }
 
     public function testFromWithHttps(): void
     {
         $scheme = Scheme::from('https');
 
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'https');
-        Assert::same((string) $scheme, 'https');
-        Assert::same($scheme->toString(), 'https');
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('https', $scheme->name);
+        self::assertSame('https', (string) $scheme);
+        self::assertSame('https', $scheme->toString());
     }
 
     public function testFromWithUpperCase(): void
     {
         $scheme = Scheme::from('HTTP');
 
-        Assert::instanceOf($scheme, SchemeInterface::class);
-        Assert::same($scheme->name, 'http');
-        Assert::same((string) $scheme, 'http');
-        Assert::same($scheme->toString(), 'http');
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
+        self::assertSame('http', $scheme->name);
+        self::assertSame('http', (string) $scheme);
+        self::assertSame('http', $scheme->toString());
     }
 
     public function testFromWithInvalidSchemeThrowsException(): void
     {
-        Expect::exception(\ValueError::class)->withMessageContaining('"invalid" is not a valid backing value for enum-like Boson\Component\Uri\Component\Scheme');
+        $this->expectException(\ValueError::class);
+        $this->expectExceptionMessage('"invalid" is not a valid backing value for enum-like Boson\Component\Uri\Component\Scheme');
 
         Scheme::from('invalid');
     }
 
     public function testFromWithEmptyStringThrowsException(): void
     {
-        Expect::exception(\ValueError::class)->withMessageContaining('"" is not a valid backing value for enum-like Boson\Component\Uri\Component\Scheme');
+        $this->expectException(\ValueError::class);
+        $this->expectExceptionMessage('"" is not a valid backing value for enum-like Boson\Component\Uri\Component\Scheme');
 
         Scheme::from('');
     }
@@ -185,8 +186,8 @@ final class SchemeTest
     {
         $cases = Scheme::cases();
 
-        Assert::notBlank($cases);
-        Assert::iterable($cases)->allInstanceOf(SchemeInterface::class);
+        self::assertNotEmpty($cases);
+        self::assertContainsOnlyInstancesOf(SchemeInterface::class, $cases);
 
         $expectedSchemes = ['http', 'https', 'data', 'file', 'ftp', 'gopher', 'ws', 'wss'];
         $actualSchemes = [];
@@ -198,14 +199,14 @@ final class SchemeTest
         \sort($expectedSchemes);
         \sort($actualSchemes);
 
-        Assert::same($actualSchemes, $expectedSchemes);
+        self::assertSame($expectedSchemes, $actualSchemes);
     }
 
     public function testEqualsWithSameInstance(): void
     {
         $scheme = Scheme::from('http');
 
-        Assert::true($scheme->equals($scheme));
+        self::assertTrue($scheme->equals($scheme));
     }
 
     public function testEqualsWithIdenticalScheme(): void
@@ -213,8 +214,8 @@ final class SchemeTest
         $scheme1 = Scheme::from('http');
         $scheme2 = Scheme::from('http');
 
-        Assert::true($scheme1->equals($scheme2));
-        Assert::true($scheme2->equals($scheme1));
+        self::assertTrue($scheme1->equals($scheme2));
+        self::assertTrue($scheme2->equals($scheme1));
     }
 
     public function testEqualsWithDifferentSchemes(): void
@@ -222,8 +223,8 @@ final class SchemeTest
         $scheme1 = Scheme::from('http');
         $scheme2 = Scheme::from('https');
 
-        Assert::false($scheme1->equals($scheme2));
-        Assert::false($scheme2->equals($scheme1));
+        self::assertFalse($scheme1->equals($scheme2));
+        self::assertFalse($scheme2->equals($scheme1));
     }
 
     public function testEqualsWithDifferentTypes(): void
@@ -231,14 +232,14 @@ final class SchemeTest
         $scheme = Scheme::from('http');
         $other = 'not a scheme';
 
-        Assert::false($scheme->equals($other));
+        self::assertFalse($scheme->equals($other));
     }
 
     public function testEqualsWithNull(): void
     {
         $scheme = Scheme::from('http');
 
-        Assert::false($scheme->equals(null));
+        self::assertFalse($scheme->equals(null));
     }
 
     public function testEqualsWithCaseInsensitive(): void
@@ -246,37 +247,37 @@ final class SchemeTest
         $scheme1 = Scheme::from('http');
         $scheme2 = Scheme::from('HTTP');
 
-        Assert::true($scheme1->equals($scheme2));
-        Assert::true($scheme2->equals($scheme1));
+        self::assertTrue($scheme1->equals($scheme2));
+        self::assertTrue($scheme2->equals($scheme1));
     }
 
     public function testImplementsSchemeInterface(): void
     {
         $scheme = Scheme::from('http');
 
-        Assert::instanceOf($scheme, SchemeInterface::class);
+        self::assertInstanceOf(SchemeInterface::class, $scheme);
     }
 
     public function testPropertiesAreReadonly(): void
     {
         $scheme = Scheme::from('http');
 
-        Assert::same($scheme->name, 'http');
+        self::assertSame('http', $scheme->name);
     }
 
     public function testNamePropertyIsLowerCase(): void
     {
         $scheme = Scheme::from('HTTP');
 
-        Assert::same($scheme->name, 'http');
+        self::assertSame('http', $scheme->name);
     }
 
     public function testToStringReturnsLowerCase(): void
     {
         $scheme = Scheme::from('HTTP');
 
-        Assert::same((string) $scheme, 'http');
-        Assert::same($scheme->toString(), 'http');
+        self::assertSame('http', (string) $scheme);
+        self::assertSame('http', $scheme->toString());
     }
 
     public function testAllBuiltinSchemes(): void
@@ -294,9 +295,9 @@ final class SchemeTest
 
         foreach ($schemes as $input => $expected) {
             $scheme = Scheme::from($input);
-            Assert::same($scheme->name, $expected);
-            Assert::same((string) $scheme, $expected);
-            Assert::same($scheme->toString(), $expected);
+            self::assertSame($expected, $scheme->name);
+            self::assertSame($expected, (string) $scheme);
+            self::assertSame($expected, $scheme->toString());
         }
     }
 
@@ -315,9 +316,9 @@ final class SchemeTest
 
         foreach ($schemes as $input => $expected) {
             $scheme = Scheme::from($input);
-            Assert::same($scheme->name, $expected);
-            Assert::same((string) $scheme, $expected);
-            Assert::same($scheme->toString(), $expected);
+            self::assertSame($expected, $scheme->name);
+            self::assertSame($expected, (string) $scheme);
+            self::assertSame($expected, $scheme->toString());
         }
     }
 
@@ -336,9 +337,9 @@ final class SchemeTest
 
         foreach ($schemes as $input => $expected) {
             $scheme = Scheme::from($input);
-            Assert::same($scheme->name, $expected);
-            Assert::same((string) $scheme, $expected);
-            Assert::same($scheme->toString(), $expected);
+            self::assertSame($expected, $scheme->name);
+            self::assertSame($expected, (string) $scheme);
+            self::assertSame($expected, $scheme->toString());
         }
     }
 
@@ -348,8 +349,8 @@ final class SchemeTest
 
         foreach ($schemes as $schemeName) {
             $scheme = Scheme::tryFrom($schemeName);
-            Assert::notNull($scheme);
-            Assert::same($scheme->name, $schemeName);
+            self::assertNotNull($scheme);
+            self::assertSame($schemeName, $scheme->name);
         }
     }
 
@@ -372,7 +373,7 @@ final class SchemeTest
 
         foreach ($invalidSchemes as $invalidScheme) {
             $scheme = Scheme::tryFrom($invalidScheme);
-            Assert::null($scheme);
+            self::assertNull($scheme);
         }
     }
 
@@ -383,9 +384,9 @@ final class SchemeTest
         foreach ($invalidSchemes as $invalidScheme) {
             try {
                 Scheme::from($invalidScheme);
-                Assert::fail(\sprintf('Expected exception for scheme: %s', $invalidScheme));
+                self::fail(\sprintf('Expected exception for scheme: %s', $invalidScheme));
             } catch (\ValueError $e) {
-                Assert::string($e->getMessage())->contains($invalidScheme);
+                self::assertStringContainsString($invalidScheme, $e->getMessage());
             }
         }
     }
@@ -400,7 +401,7 @@ final class SchemeTest
         }
 
         $uniqueNames = \array_unique($schemeNames);
-        Assert::same(\count($uniqueNames), \count($schemeNames));
+        self::assertSame(\count($schemeNames), \count($uniqueNames));
     }
 
     public function testCasesReturnsImmutableSchemes(): void
@@ -408,8 +409,8 @@ final class SchemeTest
         $cases = Scheme::cases();
 
         foreach ($cases as $case) {
-            Assert::same((string) $case, $case->name);
-            Assert::same($case->toString(), $case->name);
+            self::assertSame($case->name, (string) $case);
+            self::assertSame($case->name, $case->toString());
         }
     }
 
@@ -417,35 +418,35 @@ final class SchemeTest
     {
         $scheme = Scheme::tryFrom('http123');
 
-        Assert::null($scheme);
+        self::assertNull($scheme);
     }
 
     public function testEdgeCaseWithSpecialCharacters(): void
     {
         $scheme = Scheme::tryFrom('http-test');
 
-        Assert::null($scheme);
+        self::assertNull($scheme);
     }
 
     public function testEdgeCaseWithSpaces(): void
     {
         $scheme = Scheme::tryFrom('http test');
 
-        Assert::null($scheme);
+        self::assertNull($scheme);
     }
 
     public function testEdgeCaseWithUnicode(): void
     {
         $scheme = Scheme::tryFrom('httpé');
 
-        Assert::null($scheme);
+        self::assertNull($scheme);
     }
 
     public function testEdgeCaseWithEmoji(): void
     {
         $scheme = Scheme::tryFrom('http😀');
 
-        Assert::null($scheme);
+        self::assertNull($scheme);
     }
 
     public function testEdgeCaseWithVeryLongString(): void
@@ -453,20 +454,20 @@ final class SchemeTest
         $longString = \str_repeat('a', 1000);
         $scheme = Scheme::tryFrom($longString);
 
-        Assert::null($scheme);
+        self::assertNull($scheme);
     }
 
     public function testEdgeCaseWithNullByte(): void
     {
         $scheme = Scheme::tryFrom("http\0");
 
-        Assert::null($scheme);
+        self::assertNull($scheme);
     }
 
     public function testEdgeCaseWithControlCharacters(): void
     {
         $scheme = Scheme::tryFrom("http\x00");
 
-        Assert::null($scheme);
+        self::assertNull($scheme);
     }
 }

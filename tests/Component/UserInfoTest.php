@@ -5,114 +5,114 @@ declare(strict_types=1);
 namespace Boson\Component\Uri\Tests\Component;
 
 use Boson\Component\Uri\Component\UserInfo;
+use Boson\Component\Uri\Tests\TestCase;
 use Boson\Contracts\Uri\Component\UserInfoInterface;
-use Testo\Assert;
-use Testo\Test;
+use PHPUnit\Framework\Attributes\Group;
 
-#[Test]
-final class UserInfoTest
+#[Group('boson-php/uri')]
+final class UserInfoTest extends TestCase
 {
     public function testConstructorWithUserOnly(): void
     {
         $userInfo = new UserInfo('username');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::null($userInfo->password);
+        self::assertSame('username', $userInfo->user);
+        self::assertNull($userInfo->password);
     }
 
     public function testConstructorWithUserAndPassword(): void
     {
         $userInfo = new UserInfo('username', 'password');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, 'password');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
     }
 
     public function testConstructorWithEmptyPassword(): void
     {
         $userInfo = new UserInfo('username', '');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, '');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('', $userInfo->password);
     }
 
     public function testToStringWithUserOnly(): void
     {
         $userInfo = new UserInfo('username');
 
-        Assert::same((string) $userInfo, 'username');
-        Assert::same($userInfo->toString(), 'username');
+        self::assertSame('username', (string) $userInfo);
+        self::assertSame('username', $userInfo->toString());
     }
 
     public function testToStringWithUserAndPassword(): void
     {
         $userInfo = new UserInfo('username', 'password');
 
-        Assert::same((string) $userInfo, 'username:password');
-        Assert::same($userInfo->toString(), 'username:password');
+        self::assertSame('username:password', (string) $userInfo);
+        self::assertSame('username:password', $userInfo->toString());
     }
 
     public function testToStringWithEmptyPassword(): void
     {
         $userInfo = new UserInfo('username', '');
 
-        Assert::same((string) $userInfo, 'username:');
-        Assert::same($userInfo->toString(), 'username:');
+        self::assertSame('username:', (string) $userInfo);
+        self::assertSame('username:', $userInfo->toString());
     }
 
     public function testToStringWithSpecialCharactersInUser(): void
     {
         $userInfo = new UserInfo('user-name', 'password');
 
-        Assert::same((string) $userInfo, 'user-name:password');
-        Assert::same($userInfo->toString(), 'user-name:password');
+        self::assertSame('user-name:password', (string) $userInfo);
+        self::assertSame('user-name:password', $userInfo->toString());
     }
 
     public function testToStringWithSpecialCharactersInPassword(): void
     {
         $userInfo = new UserInfo('username', 'pass-word');
 
-        Assert::same((string) $userInfo, 'username:pass-word');
-        Assert::same($userInfo->toString(), 'username:pass-word');
+        self::assertSame('username:pass-word', (string) $userInfo);
+        self::assertSame('username:pass-word', $userInfo->toString());
     }
 
     public function testToStringWithUnderscoresInUser(): void
     {
         $userInfo = new UserInfo('user_name', 'password');
 
-        Assert::same((string) $userInfo, 'user_name:password');
-        Assert::same($userInfo->toString(), 'user_name:password');
+        self::assertSame('user_name:password', (string) $userInfo);
+        self::assertSame('user_name:password', $userInfo->toString());
     }
 
     public function testToStringWithUnderscoresInPassword(): void
     {
         $userInfo = new UserInfo('username', 'pass_word');
 
-        Assert::same((string) $userInfo, 'username:pass_word');
-        Assert::same($userInfo->toString(), 'username:pass_word');
+        self::assertSame('username:pass_word', (string) $userInfo);
+        self::assertSame('username:pass_word', $userInfo->toString());
     }
 
     public function testToStringWithNumbersInUser(): void
     {
         $userInfo = new UserInfo('user123', 'password');
 
-        Assert::same((string) $userInfo, 'user123:password');
-        Assert::same($userInfo->toString(), 'user123:password');
+        self::assertSame('user123:password', (string) $userInfo);
+        self::assertSame('user123:password', $userInfo->toString());
     }
 
     public function testToStringWithNumbersInPassword(): void
     {
         $userInfo = new UserInfo('username', 'pass123');
 
-        Assert::same((string) $userInfo, 'username:pass123');
-        Assert::same($userInfo->toString(), 'username:pass123');
+        self::assertSame('username:pass123', (string) $userInfo);
+        self::assertSame('username:pass123', $userInfo->toString());
     }
 
     public function testEqualsWithSameInstance(): void
     {
         $userInfo = new UserInfo('username', 'password');
 
-        Assert::true($userInfo->equals($userInfo));
+        self::assertTrue($userInfo->equals($userInfo));
     }
 
     public function testEqualsWithIdenticalUserInfo(): void
@@ -120,8 +120,8 @@ final class UserInfoTest
         $userInfo1 = new UserInfo('username', 'password');
         $userInfo2 = new UserInfo('username', 'password');
 
-        Assert::true($userInfo1->equals($userInfo2));
-        Assert::true($userInfo2->equals($userInfo1));
+        self::assertTrue($userInfo1->equals($userInfo2));
+        self::assertTrue($userInfo2->equals($userInfo1));
     }
 
     public function testEqualsWithDifferentUser(): void
@@ -129,8 +129,8 @@ final class UserInfoTest
         $userInfo1 = new UserInfo('user1', 'password');
         $userInfo2 = new UserInfo('user2', 'password');
 
-        Assert::false($userInfo1->equals($userInfo2));
-        Assert::false($userInfo2->equals($userInfo1));
+        self::assertFalse($userInfo1->equals($userInfo2));
+        self::assertFalse($userInfo2->equals($userInfo1));
     }
 
     public function testEqualsWithDifferentPassword(): void
@@ -138,8 +138,8 @@ final class UserInfoTest
         $userInfo1 = new UserInfo('username', 'pass1');
         $userInfo2 = new UserInfo('username', 'pass2');
 
-        Assert::false($userInfo1->equals($userInfo2));
-        Assert::false($userInfo2->equals($userInfo1));
+        self::assertFalse($userInfo1->equals($userInfo2));
+        self::assertFalse($userInfo2->equals($userInfo1));
     }
 
     public function testEqualsWithPasswordVsNoPassword(): void
@@ -147,8 +147,8 @@ final class UserInfoTest
         $userInfo1 = new UserInfo('username', 'password');
         $userInfo2 = new UserInfo('username');
 
-        Assert::false($userInfo1->equals($userInfo2));
-        Assert::false($userInfo2->equals($userInfo1));
+        self::assertFalse($userInfo1->equals($userInfo2));
+        self::assertFalse($userInfo2->equals($userInfo1));
     }
 
     public function testEqualsWithEmptyPasswordVsNoPassword(): void
@@ -156,8 +156,8 @@ final class UserInfoTest
         $userInfo1 = new UserInfo('username', '');
         $userInfo2 = new UserInfo('username');
 
-        Assert::false($userInfo1->equals($userInfo2));
-        Assert::false($userInfo2->equals($userInfo1));
+        self::assertFalse($userInfo1->equals($userInfo2));
+        self::assertFalse($userInfo2->equals($userInfo1));
     }
 
     public function testEqualsWithEmptyPasswordVsNullPassword(): void
@@ -165,8 +165,8 @@ final class UserInfoTest
         $userInfo1 = new UserInfo('username', '');
         $userInfo2 = new UserInfo('username', null);
 
-        Assert::false($userInfo1->equals($userInfo2));
-        Assert::false($userInfo2->equals($userInfo1));
+        self::assertFalse($userInfo1->equals($userInfo2));
+        self::assertFalse($userInfo2->equals($userInfo1));
     }
 
     public function testEqualsWithDifferentTypes(): void
@@ -174,14 +174,14 @@ final class UserInfoTest
         $userInfo = new UserInfo('username', 'password');
         $other = 'not a user info';
 
-        Assert::false($userInfo->equals($other));
+        self::assertFalse($userInfo->equals($other));
     }
 
     public function testEqualsWithNull(): void
     {
         $userInfo = new UserInfo('username', 'password');
 
-        Assert::false($userInfo->equals(null));
+        self::assertFalse($userInfo->equals(null));
     }
 
     public function testEqualsWithCaseSensitiveUser(): void
@@ -189,8 +189,8 @@ final class UserInfoTest
         $userInfo1 = new UserInfo('Username', 'password');
         $userInfo2 = new UserInfo('username', 'password');
 
-        Assert::false($userInfo1->equals($userInfo2));
-        Assert::false($userInfo2->equals($userInfo1));
+        self::assertFalse($userInfo1->equals($userInfo2));
+        self::assertFalse($userInfo2->equals($userInfo1));
     }
 
     public function testEqualsWithCaseSensitivePassword(): void
@@ -198,184 +198,184 @@ final class UserInfoTest
         $userInfo1 = new UserInfo('username', 'Password');
         $userInfo2 = new UserInfo('username', 'password');
 
-        Assert::false($userInfo1->equals($userInfo2));
-        Assert::false($userInfo2->equals($userInfo1));
+        self::assertFalse($userInfo1->equals($userInfo2));
+        self::assertFalse($userInfo2->equals($userInfo1));
     }
 
     public function testImplementsUserInfoInterface(): void
     {
         $userInfo = new UserInfo('username', 'password');
 
-        Assert::instanceOf($userInfo, UserInfoInterface::class);
+        self::assertInstanceOf(UserInfoInterface::class, $userInfo);
     }
 
     public function testPropertiesAreReadonly(): void
     {
         $userInfo = new UserInfo('username', 'password');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, 'password');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
     }
 
     public function testEdgeCaseEmptyUser(): void
     {
         $userInfo = new UserInfo('');
 
-        Assert::same($userInfo->username, '');
-        Assert::null($userInfo->password);
-        Assert::same((string) $userInfo, '');
+        self::assertSame('', $userInfo->user);
+        self::assertNull($userInfo->password);
+        self::assertSame('', (string) $userInfo);
     }
 
     public function testEdgeCaseEmptyUserWithPassword(): void
     {
         $userInfo = new UserInfo('', 'password');
 
-        Assert::same($userInfo->username, '');
-        Assert::same($userInfo->password, 'password');
-        Assert::same((string) $userInfo, ':password');
+        self::assertSame('', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
+        self::assertSame(':password', (string) $userInfo);
     }
 
     public function testEdgeCaseUserWithColon(): void
     {
         $userInfo = new UserInfo('user:name', 'password');
 
-        Assert::same($userInfo->username, 'user:name');
-        Assert::same($userInfo->password, 'password');
-        Assert::same((string) $userInfo, 'user:name:password');
+        self::assertSame('user:name', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
+        self::assertSame('user:name:password', (string) $userInfo);
     }
 
     public function testEdgeCasePasswordWithColon(): void
     {
         $userInfo = new UserInfo('username', 'pass:word');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, 'pass:word');
-        Assert::same((string) $userInfo, 'username:pass:word');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('pass:word', $userInfo->password);
+        self::assertSame('username:pass:word', (string) $userInfo);
     }
 
     public function testEdgeCaseUserWithAtSign(): void
     {
         $userInfo = new UserInfo('user@name', 'password');
 
-        Assert::same($userInfo->username, 'user@name');
-        Assert::same($userInfo->password, 'password');
-        Assert::same((string) $userInfo, 'user@name:password');
+        self::assertSame('user@name', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
+        self::assertSame('user@name:password', (string) $userInfo);
     }
 
     public function testEdgeCasePasswordWithAtSign(): void
     {
         $userInfo = new UserInfo('username', 'pass@word');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, 'pass@word');
-        Assert::same((string) $userInfo, 'username:pass@word');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('pass@word', $userInfo->password);
+        self::assertSame('username:pass@word', (string) $userInfo);
     }
 
     public function testEdgeCaseUserWithSlash(): void
     {
         $userInfo = new UserInfo('user/name', 'password');
 
-        Assert::same($userInfo->username, 'user/name');
-        Assert::same($userInfo->password, 'password');
-        Assert::same((string) $userInfo, 'user/name:password');
+        self::assertSame('user/name', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
+        self::assertSame('user/name:password', (string) $userInfo);
     }
 
     public function testEdgeCasePasswordWithSlash(): void
     {
         $userInfo = new UserInfo('username', 'pass/word');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, 'pass/word');
-        Assert::same((string) $userInfo, 'username:pass/word');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('pass/word', $userInfo->password);
+        self::assertSame('username:pass/word', (string) $userInfo);
     }
 
     public function testEdgeCaseUserWithQuestionMark(): void
     {
         $userInfo = new UserInfo('user?name', 'password');
 
-        Assert::same($userInfo->username, 'user?name');
-        Assert::same($userInfo->password, 'password');
-        Assert::same((string) $userInfo, 'user?name:password');
+        self::assertSame('user?name', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
+        self::assertSame('user?name:password', (string) $userInfo);
     }
 
     public function testEdgeCasePasswordWithQuestionMark(): void
     {
         $userInfo = new UserInfo('username', 'pass?word');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, 'pass?word');
-        Assert::same((string) $userInfo, 'username:pass?word');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('pass?word', $userInfo->password);
+        self::assertSame('username:pass?word', (string) $userInfo);
     }
 
     public function testEdgeCaseUserWithHash(): void
     {
         $userInfo = new UserInfo('user#name', 'password');
 
-        Assert::same($userInfo->username, 'user#name');
-        Assert::same($userInfo->password, 'password');
-        Assert::same((string) $userInfo, 'user#name:password');
+        self::assertSame('user#name', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
+        self::assertSame('user#name:password', (string) $userInfo);
     }
 
     public function testEdgeCasePasswordWithHash(): void
     {
         $userInfo = new UserInfo('username', 'pass#word');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, 'pass#word');
-        Assert::same((string) $userInfo, 'username:pass#word');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('pass#word', $userInfo->password);
+        self::assertSame('username:pass#word', (string) $userInfo);
     }
 
     public function testEdgeCaseUserWithSpace(): void
     {
         $userInfo = new UserInfo('user name', 'password');
 
-        Assert::same($userInfo->username, 'user name');
-        Assert::same($userInfo->password, 'password');
-        Assert::same((string) $userInfo, 'user name:password');
+        self::assertSame('user name', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
+        self::assertSame('user name:password', (string) $userInfo);
     }
 
     public function testEdgeCasePasswordWithSpace(): void
     {
         $userInfo = new UserInfo('username', 'pass word');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, 'pass word');
-        Assert::same((string) $userInfo, 'username:pass word');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('pass word', $userInfo->password);
+        self::assertSame('username:pass word', (string) $userInfo);
     }
 
     public function testEdgeCaseUserWithUnicode(): void
     {
         $userInfo = new UserInfo('usér', 'password');
 
-        Assert::same($userInfo->username, 'usér');
-        Assert::same($userInfo->password, 'password');
-        Assert::same((string) $userInfo, 'usér:password');
+        self::assertSame('usér', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
+        self::assertSame('usér:password', (string) $userInfo);
     }
 
     public function testEdgeCasePasswordWithUnicode(): void
     {
         $userInfo = new UserInfo('username', 'päss');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, 'päss');
-        Assert::same((string) $userInfo, 'username:päss');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('päss', $userInfo->password);
+        self::assertSame('username:päss', (string) $userInfo);
     }
 
     public function testEdgeCaseUserWithEmoji(): void
     {
         $userInfo = new UserInfo('user😀name', 'password');
 
-        Assert::same($userInfo->username, 'user😀name');
-        Assert::same($userInfo->password, 'password');
-        Assert::same((string) $userInfo, 'user😀name:password');
+        self::assertSame('user😀name', $userInfo->user);
+        self::assertSame('password', $userInfo->password);
+        self::assertSame('user😀name:password', (string) $userInfo);
     }
 
     public function testEdgeCasePasswordWithEmoji(): void
     {
         $userInfo = new UserInfo('username', 'pass😀word');
 
-        Assert::same($userInfo->username, 'username');
-        Assert::same($userInfo->password, 'pass😀word');
-        Assert::same((string) $userInfo, 'username:pass😀word');
+        self::assertSame('username', $userInfo->user);
+        self::assertSame('pass😀word', $userInfo->password);
+        self::assertSame('username:pass😀word', (string) $userInfo);
     }
 }
