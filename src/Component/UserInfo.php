@@ -20,9 +20,6 @@ class UserInfo implements UserInfoInterface
     public protected(set) ?string $password;
 
     /**
-     * @param \Stringable|string $user
-     * @param \Stringable|string|null $password
-     *
      * @throws InvalidUserArgumentException if an invalid user info's username is provided
      * @throws InvalidPasswordArgumentException if an invalid user info's password is provided
      */

@@ -6,7 +6,6 @@ namespace Boson\Component\Uri\Component;
 
 use Boson\Component\Uri\Exception\InvalidHostArgumentException;
 use Boson\Component\Uri\Exception\InvalidPasswordArgumentException;
-use Boson\Component\Uri\Exception\InvalidPortArgumentException;
 use Boson\Component\Uri\Exception\InvalidUserArgumentException;
 use Boson\Contracts\Uri\Component\AuthorityInterface;
 use Boson\Contracts\Uri\Component\UserInfoInterface;

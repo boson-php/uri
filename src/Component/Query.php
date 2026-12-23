@@ -19,7 +19,7 @@ use Boson\Contracts\Uri\Exception\InvalidArgumentExceptionInterface;
 class Query implements QueryInterface, \IteratorAggregate
 {
     /**
-     * @var array<non-empty-string, string|null|array<array-key, mixed>>
+     * @var array<non-empty-string, string|array<array-key, mixed>|null>
      */
     protected array $parameters;
 
@@ -164,7 +164,7 @@ class Query implements QueryInterface, \IteratorAggregate
     /**
      * @param iterable<mixed, mixed> $parameters
      *
-     * @return array<non-empty-string, string|null|array<array-key, mixed>>
+     * @return array<non-empty-string, string|array<array-key, mixed>|null>
      * @throws InvalidQueryNameArgumentException if an invalid query name is provided
      * @throws InvalidQueryValueArgumentException if an invalid query value is provided
      */
@@ -193,10 +193,10 @@ class Query implements QueryInterface, \IteratorAggregate
     }
 
     /**
-     * @return string|null|array<array-key, mixed>
+     * @return string|array<array-key, mixed>|null
      * @throws InvalidQueryValueArgumentException if an invalid query value is provided
      */
-    protected function formatParameterValue(mixed $value): string|null|array
+    protected function formatParameterValue(mixed $value): string|array|null
     {
         return match (true) {
             \is_string($value),
@@ -213,7 +213,7 @@ class Query implements QueryInterface, \IteratorAggregate
     /**
      * @param iterable<mixed, mixed> $value
      *
-     * @return array<array-key, string|null|array<array-key, mixed>>
+     * @return array<array-key, string|array<array-key, mixed>|null>
      * @throws InvalidQueryValueArgumentException if an invalid query value is provided
      */
     protected function formatParameterIterableValue(iterable $value): array
